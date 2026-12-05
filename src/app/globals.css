@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  /* =========================================================
+     ARTA Distinctive Institutional Design System
+     Derived strictly from the official ARTA Emblem:
+     - Deep Maroon / Burgundy: #760B0D (laurel leaves & ring)
+     - Gold / Yellow Accent: #F7EC16 & Accessible Gold #9A7B00
+     - Warm Charcoal Ink: #120F0A
+     - Supporting Blue-Grey: #A0AAD5 (monitor illustration)
+     - Crisp White & Editorial Warm Stone Surfaces
+     ========================================================= */
+  --arta-maroon: #760b0d;
+  --arta-maroon-dark: #540709;
+  --arta-maroon-light: #96181b;
+  --arta-maroon-tint: #faf2f2;
+
+  --arta-gold: #f7ec16;
+  --arta-gold-soft: #fefbe6;
+  --arta-gold-ink: #8f7200;
+
+  --arta-charcoal: #120f0a;
+  --arta-ink: #1e1a16;
+  --arta-slate: #4a453f;
+  --arta-muted: #6e675f;
+
+  --arta-blue-grey: #a0aad5;
+  --arta-blue-grey-ink: #3c4875;
+
+  --arta-bg: #ffffff;
+  --arta-bg-warm: #faf8f5;
+  --arta-bg-stone: #f3efe9;
+  --arta-border: #e4ddd4;
+  --arta-border-strong: #cfc5b8;
+}
+
+@theme inline {
+  --color-background: var(--arta-bg);
+  --color-foreground: var(--arta-charcoal);
+  --color-maroon: var(--arta-maroon);
+  --color-maroon-dark: var(--arta-maroon-dark);
+  --color-maroon-light: var(--arta-maroon-light);
+  --color-maroon-tint: var(--arta-maroon-tint);
+  --color-gold: var(--arta-gold);
+  --color-gold-soft: var(--arta-gold-soft);
+  --color-gold-ink: var(--arta-gold-ink);
+  --color-charcoal: var(--arta-charcoal);
+  --color-slate-ink: var(--arta-slate);
+  --color-muted-ink: var(--arta-muted);
+  --color-blue-grey: var(--arta-blue-grey);
+  --color-warm-bg: var(--arta-bg-warm);
+  --color-stone-bg: var(--arta-bg-stone);
+  --color-border-warm: var(--arta-border);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--arta-bg);
+  color: var(--arta-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--arta-maroon);
+  outline-offset: 2px;
+}
+
+/* Signature ARTA editorial accent bar (Maroon + Gold dual hairline) */
+.arta-rule-gold {
+  position: relative;
+  height: 2px;
+  width: 3.5rem;
+  background-color: var(--arta-maroon);
+}
+.arta-rule-gold::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 1.25rem;
+  background-color: var(--arta-gold);
+}
+
+/* Subtle architectural dot grid for editorial sections */
+.arta-arch-grid {
+  background-image: radial-gradient(rgba(118, 11, 13, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Refined scrollbars for data tables */
+.arta-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.arta-scroll::-webkit-scrollbar-thumb {
+  background: var(--arta-border-strong);
+  border-radius: 3px;
+}
+
+/* Subtle entrance motion respecting reduced motion */
+@keyframes artaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.arta-animate-in {
+  animation: artaFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .arta-animate-in {
+    animation: none;
+  }
+}
